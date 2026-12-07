@@ -13,6 +13,10 @@
 
 ---
 
+<p align="center">
+  <a href="https://jogo-do-numero-secreto-iota-inky-36.vercel.app">🔗 <b>Acesse o projeto online</b></a>
+</p>
+
 ## 📌 Sobre o projeto
 
 O **Jogo do Número Secreto** foi um dos meus primeiros projetos em programação. A cada partida, o sistema sorteia um número entre **1 e 50**, e o jogador precisa descobrir qual é. A cada chute, o jogo diz se o número secreto é **maior** ou **menor**, e no final informa em quantas tentativas o jogador acertou.
