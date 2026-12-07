@@ -82,8 +82,8 @@ Depois, abra o arquivo `index.html` no navegador (clique duas vezes nele ou use 
 
 ## 🔮 Próximos passos
 
-- [ ] Corrigir a mensagem inicial, que mostra "entre 1 e 10", enquanto o jogo sorteia de 1 a 50
-- [ ] Ajustar o limite do campo (`max="10"`) para o intervalo real do jogo
+- [x] Corrigir a mensagem inicial, que mostra "entre 1 e 10", enquanto o jogo sorteia de 1 a 50
+- [x] Ajustar o limite do campo (`max="10"`) para o intervalo real do jogo
 - [ ] Validar o chute (campo vazio e números fora do intervalo)
 - [ ] Adicionar **níveis de dificuldade**
 - [ ] Criar um **ranking** de menor número de tentativas
