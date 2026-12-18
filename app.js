@@ -16,26 +16,69 @@ function exibirMensagemInicial() {
 
 exibirMensagemInicial();
 
+
 function verificarChute() {
-    let chute = document.querySelector('input').value;
-    
+
+    // Captura o campo onde o jogador digita o palpite
+    let campoChute = document.querySelector('input');
+
+    // Guarda o valor digitado pelo jogador
+    let valorDigitado = campoChute.value;
+
+    // 1. Verifica se o campo está vazio
+    if (valorDigitado.trim() === '') {
+        exibirTextoNaTela('p', 'Digite um número antes de chutar!');
+        campoChute.focus();
+        return;
+    }
+
+    // Converte o valor digitado para número
+    let chute = Number(valorDigitado);
+
+    // 2. Verifica se o número é inteiro
+    if (!Number.isInteger(chute)) {
+        exibirTextoNaTela('p', 'Digite somente números inteiros!');
+        campoChute.focus();
+        return;
+    }
+
+    // 3. Verifica se o número está entre 1 e 50
+    if (chute < 1 || chute > numeroLimite) {
+        exibirTextoNaTela('p', 'Digite um número entre 1 e 50!');
+        campoChute.focus();
+        return;
+    }
+
+    // Se acertar o número secreto
     if (chute == numeroSecreto) {
         exibirTextoNaTela('h1', 'Acertou!');
+
         let palavraTentativa = tentativas > 1 ? 'tentativas' : 'tentativa';
+
         let mensagemTentativas = `Você descobriu o número secreto com ${tentativas} ${palavraTentativa}!`;
+
         exibirTextoNaTela('p', mensagemTentativas);
+
         document.getElementById('reiniciar').removeAttribute('disabled');
+
         document.querySelector('.container__imagem-pessoa').src = './img/robot.png';
-        
+
     } else {
+
+        // Informa se o número secreto é maior ou menor
         if (chute > numeroSecreto) {
             exibirTextoNaTela('p', 'O número secreto é menor');
         } else {
             exibirTextoNaTela('p', 'O número secreto é maior');
         }
+
+        // Conta somente as tentativas válidas
         tentativas++;
+
         limparCampo();
     }
+}
+
 }
 
 function gerarNumeroAleatorio() {
