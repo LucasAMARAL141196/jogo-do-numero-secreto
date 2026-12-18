@@ -1,3 +1,4 @@
+
 let listaDeNumerosSorteados = [];
 let numeroLimite = 50;
 let numeroSecreto = gerarNumeroAleatorio();
@@ -16,7 +17,6 @@ function exibirMensagemInicial() {
 
 exibirMensagemInicial();
 
-
 function verificarChute() {
 
     // Captura o campo onde o jogador digita o palpite
@@ -25,7 +25,7 @@ function verificarChute() {
     // Guarda o valor digitado pelo jogador
     let valorDigitado = campoChute.value;
 
-    // 1. Verifica se o campo está vazio
+    // Verifica se o campo está vazio
     if (valorDigitado.trim() === '') {
         exibirTextoNaTela('p', 'Digite um número antes de chutar!');
         campoChute.focus();
@@ -35,21 +35,21 @@ function verificarChute() {
     // Converte o valor digitado para número
     let chute = Number(valorDigitado);
 
-    // 2. Verifica se o número é inteiro
+    // Verifica se o número é inteiro
     if (!Number.isInteger(chute)) {
         exibirTextoNaTela('p', 'Digite somente números inteiros!');
         campoChute.focus();
         return;
     }
 
-    // 3. Verifica se o número está entre 1 e 50
+    // Verifica se o número está dentro do intervalo permitido
     if (chute < 1 || chute > numeroLimite) {
         exibirTextoNaTela('p', 'Digite um número entre 1 e 50!');
         campoChute.focus();
         return;
     }
 
-    // Se acertar o número secreto
+    // Verifica se o jogador acertou
     if (chute == numeroSecreto) {
         exibirTextoNaTela('h1', 'Acertou!');
 
@@ -77,9 +77,9 @@ function verificarChute() {
 
         limparCampo();
     }
-
 }
 
+// Gera um número aleatório sem repetir números já sorteados
 function gerarNumeroAleatorio() {
     let numeroEscolhido = parseInt(Math.random() * numeroLimite + 1);
     let quantidadeDeElementosNaLista = listaDeNumerosSorteados.length;
@@ -87,26 +87,30 @@ function gerarNumeroAleatorio() {
     if (quantidadeDeElementosNaLista == numeroLimite) {
         listaDeNumerosSorteados = [];
     }
+
     if (listaDeNumerosSorteados.includes(numeroEscolhido)) {
         return gerarNumeroAleatorio();
     } else {
         listaDeNumerosSorteados.push(numeroEscolhido);
-        console.log(listaDeNumerosSorteados)
+        console.log(listaDeNumerosSorteados);
         return numeroEscolhido;
     }
 }
 
-// Limpa o campo de digitação após uma tentativa válida.
+// Limpa o campo de digitação
 function limparCampo() {
     let campoChute = document.querySelector('input');
     campoChute.value = '';
 }
 
+// Reinicia o jogo
 function reiniciarJogo() {
     numeroSecreto = gerarNumeroAleatorio();
     limparCampo();
     tentativas = 1;
     exibirMensagemInicial();
+
     document.getElementById('reiniciar').setAttribute('disabled', true);
+
     document.querySelector('.container__imagem-pessoa').src = './img/ia.png';
 }
