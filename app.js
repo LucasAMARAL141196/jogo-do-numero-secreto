@@ -77,7 +77,6 @@ function verificarChute() {
 
         limparCampo();
     }
-}
 
 }
 
@@ -97,9 +96,10 @@ function gerarNumeroAleatorio() {
     }
 }
 
+// Limpa o campo de digitação após uma tentativa válida.
 function limparCampo() {
-    chute = document.querySelector('input');
-    chute.value = '';
+    let campoChute = document.querySelector('input');
+    campoChute.value = '';
 }
 
 function reiniciarJogo() {
